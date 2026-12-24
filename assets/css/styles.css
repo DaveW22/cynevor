@@ -307,19 +307,57 @@ h3 {
 
 .menu-toggle {
   display: none;
-  background: var(--surface-1);
-  border: 1px solid var(--line-faint);
-  color: var(--text-main);
-  border-radius: var(--radius-sm);
-  padding: 0.4rem 0.68rem;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--brand-teal);
+  color: var(--brand-teal);
+  border-radius: 999px;
+  padding: 0.55rem 0.9rem 0.55rem 2.25rem;
+  font-size: 0.85rem;
+  line-height: 1.2;
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  transition: background var(--transition-fast), color var(--transition-fast);
+}
+
+.menu-toggle::before,
+.menu-toggle::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0.85rem;
+  inset-block-start: calc(50% - 1px);
+  width: 0.9rem;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+}
+
+.menu-toggle::before {
+  transform: translateY(-3px);
+}
+
+.menu-toggle::after {
+  transform: translateY(3px);
 }
 
 .menu-toggle:hover,
 .menu-toggle:focus-visible {
   background: var(--surface-2);
-  border-color: var(--line-soft);
+}
+
+.menu-toggle[aria-expanded="true"] {
+  background: var(--brand-teal);
+  color: var(--on-teal);
+}
+
+.menu-toggle[aria-expanded="true"]::before {
+  transform: rotate(45deg);
+}
+
+.menu-toggle[aria-expanded="true"]::after {
+  transform: rotate(-45deg);
 }
 
 .site-nav ul {
