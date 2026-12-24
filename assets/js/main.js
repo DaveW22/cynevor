@@ -64,11 +64,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
       });
 
-      trigger.addEventListener("focus", () => {
-        closeDropdowns();
-        setSubmenuState(item, true);
-      });
-
       item.addEventListener("focusout", () => {
         window.setTimeout(() => {
           if (!item.contains(document.activeElement)) {
@@ -77,15 +72,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 0);
       });
 
-      item.addEventListener("mouseenter", () => {
-        setSubmenuState(item, true);
-      });
-
-      item.addEventListener("mouseleave", () => {
-        if (!item.contains(document.activeElement)) {
-          setSubmenuState(item, false);
-        }
-      });
     });
 
     nav.querySelectorAll("a").forEach((link) => {
@@ -96,8 +82,13 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") {
+      if (event.key !== "Escape") return;
+
+      const activeDropdown = dropdownItems.find((item) => item.classList.contains("is-open"));
+      if (activeDropdown) {
         closeDropdowns();
+        activeDropdown.querySelector(".nav-trigger").focus();
+      } else if (document.body.classList.contains("nav-open")) {
         setMenu(false);
         menuButton.focus();
       }
@@ -114,8 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) {
-        closeDropdowns();
+      if (window.innerWidth > 820 && document.body.classList.contains("nav-open")) {
+        setMenu(false);
       }
     });
   }
