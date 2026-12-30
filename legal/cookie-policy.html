@@ -38,7 +38,8 @@
     <script src="../assets/js/accessibility-settings.js"></script>
     <link rel="stylesheet" href="../assets/css/styles.css?v=brand-refresh-2" />
     <script defer src="../assets/js/main.js?v=brand-refresh-1"></script>
-  </head>
+  <style>.cookie-table-scroll{overflow-x:auto;max-width:100%;overscroll-behavior-inline:contain}.cookie-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:3px}.cookie-table-scroll td,.cookie-table-scroll th{vertical-align:top;overflow-wrap:normal}.cookie-table-hint{font-size:.95rem;margin-bottom:.5rem}@media(min-width:900px){.cookie-table-hint{display:none}}</style>
+</head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>
     <header class="site-header">
@@ -159,14 +160,15 @@
             <p class="eyebrow">Current Cookie Overview</p>
             <h2>Essential technologies currently expected</h2>
             <!-- TODO: confirm production hosting/form providers once backend form handling is connected. -->
-            <div style="overflow-x: auto;">
-              <table style="width: 100%; border-collapse: collapse;">
+            <p class="cookie-table-hint" id="cookie-table-hint">On smaller screens, swipe or scroll sideways to see all four columns.</p>
+            <div class="cookie-table-scroll" tabindex="0" role="region" aria-label="Current cookie overview table" aria-describedby="cookie-table-hint">
+              <table style="width: 100%; min-width: 42rem; border-collapse: collapse;">
                 <thead>
                   <tr>
-                    <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Purpose</th>
-                    <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Provider</th>
-                    <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Duration</th>
-                    <th style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Category</th>
+                    <th scope="col" style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Purpose</th>
+                    <th scope="col" style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Provider</th>
+                    <th scope="col" style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Duration</th>
+                    <th scope="col" style="text-align: left; padding: 0.5rem; border-bottom: 1px solid var(--line-faint);">Category</th>
                   </tr>
                 </thead>
                 <tbody>
